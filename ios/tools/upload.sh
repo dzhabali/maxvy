@@ -13,6 +13,8 @@ cd "$TOOLS/.."
 ASC_KEY_ID="${ASC_KEY_ID:-GTFY4P5UPP}"
 ASC_ISSUER_ID="${ASC_ISSUER_ID:-74224bd7-bbf9-4a2f-a400-0ed839c272bb}"
 export PATH="/opt/homebrew/bin:$PATH"
+# MacBook: iOS-платформа стоит только в Xcode 27 (в /Applications/Xcode.app 26.6 её нет); на mini такой папки нет — берётся обычный
+[ -d /Applications/Xcode-27.app ] && export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode-27.app/Contents/Developer}"
 KC="$HOME/Library/Keychains/shama-build.keychain-db"
 security unlock-keychain -p "$(cat "$HOME/.appstoreconnect/signing/keychain-pass")" "$KC"
 KEY_PATH="$HOME/.appstoreconnect/AuthKey_${ASC_KEY_ID}.p8"
